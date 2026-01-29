@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik Portfolyo Yönetim Sistemi - Giriş</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+
+</head>
+
+<body class="login-page">
+
+    <div class="card login-card">
+        <div class="card-body">
+            <h2 class="card-title text-center">Sisteme Giriş</h2>
+            <p class="text-center text-muted mb-4 small">Devam etmek için lütfen giriş yapın</p>
+
+            <form id="loginForm">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="username" name="username"
+                        placeholder="Kullanıcı Adı/Numarası" required>
+                    <label for="username">Kullanıcı Adı/Numarası</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Şifre"
+                        required>
+                    <label for="password">Şifre</label>
+                </div>
+
+                <div class="mb-3">
+                    <p id="message" class="text-danger text-center fw-bold small"></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="chatbot-box">
+        <div
+            style="background: #f8f9fa; height: 40px; padding: 0 15px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: flex-end;">
+            <button onclick="toggleChatbot()"
+                style="border:none; background:none; font-size: 24px; line-height: 1; cursor:pointer; color: #666;">&times;</button>
+        </div>
+
+        <iframe src="https://www.chatbase.co/chatbot-iframe/jyk0de1mrYFA8WqX55PTQ" width="100%"
+            style="height: calc(100% - 40px); border: none;" frameborder="0">
+        </iframe>
+    </div>
+
+    <div id="chatbot-toggle" onclick="toggleChatbot()" title="Destek Asistanı">
+        💬
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="/js/script.js"></script>
+</body>
+
+</html>

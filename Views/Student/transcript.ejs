@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="mb-0">Transkript / Notlarım</h3>
+        <p class="text-muted mb-0">Aldığınız dersleri ve notlarınızı aşağıda görebilirsiniz.</p>
+    </div>
+    <div>
+        <button class="btn btn-sm btn-outline-primary">
+            <i class="fas fa-download me-2"></i> CSV İndir
+        </button>
+    </div>
+</div>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Ders Kodu</th>
+                    <th>Ders Adı</th>
+                    <th>Kredi</th>
+                    <th>Vize</th>
+                    <th>Final</th>
+                    <th>Ortalama</th>
+                    <th>Harf</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (typeof success !== 'undefined' && success && transcript && transcript.length > 0) { %>
+                    <% transcript.forEach(function(item) { %>
+                        <% 
+                            let badgeClass = 'bg-secondary';
+                            if (item.HarfNotu === 'FF') badgeClass = 'bg-danger';
+                            else if (['AA', 'BA', 'BB'].includes(item.HarfNotu)) badgeClass = 'bg-success';
+                            else if (['CB', 'CC'].includes(item.HarfNotu)) badgeClass = 'bg-info text-dark';
+                            else if (['DC', 'DD'].includes(item.HarfNotu)) badgeClass = 'bg-warning text-dark';
+                        %>
+                        <tr>
+                            <td class="fw-bold"><%= item.DersKodu %></td>
+                            <td><%= item.DersAdi %></td>
+                            <td><%= item.Kredi %></td>
+                            <td><%= item.Vize !== null ? item.Vize : '-' %></td>
+                            <td><%= item.Final !== null ? item.Final : '-' %></td>
+                            <td><%= item.GecmeNotu !== null ? Number(item.GecmeNotu).toFixed(2) : '-' %></td>
+                            <td><span class="badge <%= badgeClass %>"><%= item.HarfNotu || '-' %></span></td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">
+                            <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
+                            <%= (typeof message !== 'undefined' && message) ? message : 'Henüz not girişi yapılmamış.' %>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

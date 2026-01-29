@@ -1,0 +1,80 @@
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            
+            <div class="card-header bg-primary bg-opacity-10 text-center py-4 border-0">
+                <div class="d-inline-flex align-items-center justify-content-center bg-white text-primary rounded-circle shadow-sm mb-3" style="width: 60px; height: 60px;">
+                    <i class="fas fa-user-plus fa-2x"></i>
+                </div>
+                <h4 class="fw-bold text-primary mb-1">Yeni Kullanıcı Oluştur</h4>
+                <p class="text-muted small mb-0">Sisteme erişim sağlayacak yeni bir hesap tanımlayın.</p>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <form id="addUserForm">
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="newUsername" placeholder="Kullanıcı Adı" required>
+                        <label for="newUsername"><i class="fas fa-user me-2 text-muted"></i>Kullanıcı Adı</label>
+                    </div>
+
+                    <div class="input-group mb-4">
+                        <div class="form-floating flex-grow-1">
+                            <input type="text" class="form-control rounded-0 rounded-start" id="newPassword" placeholder="Şifre" required>
+                            <label for="newPassword"><i class="fas fa-lock me-2 text-muted"></i>Şifre</label>
+                        </div>
+                        <button class="btn btn-outline-primary px-3" type="button" onclick="fillRandomPassword('newPassword')" title="Rastgele Şifre Oluştur">
+                            <i class="fas fa-random me-1"></i> Oluştur
+                        </button>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="newName" placeholder="Ad" required>
+                                <label for="newName">Ad</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="newSurname" placeholder="Soyad" required>
+                                <label for="newSurname">Soyad</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <select class="form-select" id="newRole" required>
+                            <option value="" selected disabled>Rol Seçiniz...</option>
+                            
+                            <% if (typeof roles !== 'undefined' && roles.length > 0) { %>
+                                <% roles.forEach(role => { %>
+                                    <option value="<%= role.RolID %>">
+                                        <%= role.RolAdi %>
+                                    </option>
+                                <% }) %>
+                            <% } else { %>
+                                <option value="" disabled>Rol bulunamadı</option>
+                            <% } %>
+                        </select>
+                        <label for="newRole"><i class="fas fa-user-tag me-2 text-muted"></i>Kullanıcı Rolü</label>
+                    </div>
+
+                    <hr class="my-4 border-secondary border-opacity-10">
+
+                    <div class="d-flex justify-content-end gap-3">
+                        <button type="button" class="btn btn-light btn-lg px-4 text-muted" onclick="loadModule('user_list')">
+                            <i class="fas fa-times me-2"></i>İptal
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg px-4 shadow-sm">
+                            <i class="fas fa-save me-2"></i>Kaydet
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="fas fa-tasks text-primary me-2"></i>Ödevlerim
+        </h3>
+        <p class="text-muted small mb-0 mt-1">
+            Size atanan projeleri ve teslim tarihlerini buradan takip edebilirsiniz.
+        </p>
+    </div>
+    <span class="badge bg-white text-dark border shadow-sm px-3 py-2 rounded-pill">
+        <i class="fas fa-clock text-warning me-1"></i> Bekleyen
+    </span>
+</div>
+
+<div class="row g-4">
+    <% if (typeof success !== 'undefined' && success && homework && homework.length > 0) { %>
+        <% homework.forEach(function(odev) { %>
+            
+            <% 
+                const tarih = new Date(odev.TeslimTarihi);
+                const formatliTarih = tarih.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+                const kalanGun = Math.ceil((tarih - new Date()) / (1000 * 60 * 60 * 24));
+                
+                // Aciliyet Durumuna Göre Renkler
+                let borderClass = 'border-primary';
+                let dateClass = 'text-muted';
+                if (kalanGun < 3 && kalanGun >= 0) { borderClass = 'border-danger'; dateClass = 'text-danger fw-bold'; }
+                else if (kalanGun < 0) { borderClass = 'border-secondary'; dateClass = 'text-decoration-line-through'; }
+            %>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="card h-100 shadow-sm border-0 border-start border-4 <%= borderClass %> hover-shadow transition-card">
+                    <div class="card-body d-flex flex-column">
+                        
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-light text-primary border px-3 py-2 rounded-pill fw-bold">
+                                <i class="fas fa-book-open me-1"></i> <%= odev.DersKodu %>
+                            </span>
+                            <div class="text-end">
+                                <small class="d-block text-secondary" style="font-size: 0.75rem;">Son Teslim</small>
+                                <span class="<%= dateClass %>">
+                                    <i class="far fa-calendar-alt me-1"></i> <%= formatliTarih %>
+                                </span>
+                            </div>
+                        </div>
+
+                        <h5 class="card-title fw-bold text-dark mb-2">
+                            <%= odev.Baslik %>
+                        </h5>
+                        <p class="card-text text-muted flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">
+                            <%= odev.Icerik || odev.Aciklama || 'Açıklama girilmemiş.' %>
+                        </p>
+
+                        <hr class="my-3 opacity-25">
+
+                        <div class="d-flex align-items-center justify-content-between bg-light p-3 rounded-3 mt-auto">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-circle bg-white text-primary shadow-sm me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <small class="d-block fw-bold text-dark">Teslim Yöntemi</small>
+                                    <small class="text-muted">Bu ödev e-posta ile iletilmelidir.</small>
+                                </div>
+                            </div>
+                            
+                            <a href="mailto:?subject=<%= odev.DersKodu %> - <%= odev.Baslik %> Teslimi" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                <i class="fas fa-paper-plane me-1"></i> Gönder
+                            </a>
+                        </div>
+
+                    </div>
+                    
+                    <% if (kalanGun < 0) { %>
+                        <div class="card-footer bg-secondary text-white text-center py-1" style="font-size: 0.8rem;">
+                            Süre Doldu
+                        </div>
+                    <% } else if (kalanGun <= 3) { %>
+                        <div class="card-footer bg-danger text-white text-center py-1" style="font-size: 0.8rem;">
+                            Son <%= kalanGun %> Gün
+                        </div>
+                    <% } %>
+                    
+                </div>
+            </div>
+        <% }); %>
+
+    <% } else { %>
+        <div class="col-12">
+            <div class="text-center py-5 bg-light rounded-4 border border-dashed">
+                <div class="mb-3">
+                    <span class="fa-stack fa-2x text-muted opacity-50">
+                        <i class="fas fa-circle fa-stack-2x"></i>
+                        <i class="fas fa-check fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <h5 class="text-muted fw-bold">Harika!</h5>
+                <p class="text-secondary mb-0">Şu anda yapmanız gereken aktif bir ödev bulunmuyor.</p>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<style>
+    .transition-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-shadow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+    .border-dashed {
+        border-style: dashed !important;
+    }
+</style>

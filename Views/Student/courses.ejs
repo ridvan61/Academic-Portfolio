@@ -1,0 +1,40 @@
+<h3>Kayıtlı Derslerim</h3>
+<p class="text-muted">Bu dönem ve geçmiş dönemlerde aldığınız derslerin listesi.</p>
+
+<div class="card p-3 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Ders Kodu</th>
+                    <th>Ders Adı</th>
+                    <th>Kredi</th>
+                    <th>Dönem</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (typeof success !== 'undefined' && success && courses && courses.length > 0) { %>
+                    <% courses.forEach(function(ders) { %>
+                        <tr>
+                            <td class="fw-bold text-primary"><%= ders.DersKodu %></td>
+                            <td><%= ders.DersAdi %></td>
+                            <td><span class="badge bg-light text-dark border"><%= ders.Kredi %> Kredi</span></td>
+                            <td><%= ders.Donem || '2025-Guz' %></td>
+                            <td>
+                                <span class="badge bg-success">Kayıtlı</span>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            <i class="fas fa-book-open fa-2x mb-2 d-block opacity-50"></i>
+                            <%= (typeof message !== 'undefined' && message) ? message : 'Henüz ders kaydı yapmadınız.' %>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

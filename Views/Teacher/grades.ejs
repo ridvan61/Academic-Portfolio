@@ -1,0 +1,116 @@
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+        
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h3 class="fw-bold text-dark mb-1">
+                    <i class="fas fa-edit text-warning me-2"></i>Not Girişi
+                </h3>
+                <p class="text-muted mb-0">Size atanmış dersler için öğrencilerin notlarını girin veya güncelleyin.</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+            <div class="card-body p-4 p-md-5 bg-white">
+                <form id="studentSearchForm">
+                    <label for="searchStudentNo" class="form-label fw-bold text-secondary mb-2">Öğrenci Numarası ile Arama Yapın</label>
+                    <div class="input-group input-group-lg">
+                        <input type="text" id="searchStudentNo" class="form-control bg-light border-0 ps-4" placeholder="Örn: 20231001" required>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold px-4">
+                            <i class="fas fa-search me-2"></i>Öğrenciyi Bul
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="gradeEntryContainer" style="display:none;">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-success bg-opacity-10 py-3 px-4 border-0">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                            <i class="fas fa-user-check fa-lg"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Seçilen Öğrenci</small>
+                            <h5 class="mb-0 fw-bold text-success" id="selectedStudentInfo">--</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form id="gradeEntryForm">
+                        <input type="hidden" id="gradeStudentId">
+                        
+                        <div class="form-floating mb-4">
+                            <select id="selectCourse" class="form-select" required>
+                                <option value="" selected disabled>Yükleniyor...</option>
+                            </select>
+                            <label for="selectCourse"><i class="fas fa-book text-muted me-2"></i>Ders Seçiniz</label>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 bg-light">
+                                    <label for="vize" class="form-label fw-bold text-secondary mb-2">Vize Notu <span class="badge bg-secondary ms-1">%40</span></label>
+                                    <div class="input-group">
+                                        <input type="number" id="vize" class="form-control form-control-lg border-0 shadow-sm" min="0" max="100" placeholder="0-100" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 bg-light">
+                                    <label for="final" class="form-label fw-bold text-secondary mb-2">Final Notu <span class="badge bg-secondary ms-1">%60</span></label>
+                                    <div class="input-group">
+                                        <input type="number" id="final" class="form-control form-control-lg border-0 shadow-sm" min="0" max="100" placeholder="0-100" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-light border d-flex align-items-center justify-content-center py-3 mb-4" id="calculatedGrade">
+                            <div class="text-center">
+                                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Tahmini Ortalama</small>
+                                <span class="display-6 fw-bold text-dark me-2" id="previewAverage">--</span>
+                                <span class="badge bg-dark align-top" id="previewLetter">--</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                <i class="fas fa-save me-2"></i>Notu Kaydet / Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="gradeMessage" class="mt-4 text-center"></div>
+
+    </div>
+</div>
+
+<script>
+    // Bu script sadece görsel amaçlıdır, asıl hesaplama backend'de yapılır.
+    // Ancak kullanıcıya anlık geri bildirim vermek modern bir dokunuştur.
+    const vizeInput = document.getElementById('vize');
+    const finalInput = document.getElementById('final');
+    const avgDisplay = document.getElementById('previewAverage');
+    
+    function updatePreview() {
+        const v = parseFloat(vizeInput.value) || 0;
+        const f = parseFloat(finalInput.value) || 0;
+        if(vizeInput.value && finalInput.value) {
+            const avg = (v * 0.4) + (f * 0.6);
+            avgDisplay.innerText = avg.toFixed(2);
+        } else {
+            avgDisplay.innerText = "--";
+        }
+    }
+
+    if(vizeInput && finalInput) {
+        vizeInput.addEventListener('input', updatePreview);
+        finalInput.addEventListener('input', updatePreview);
+    }
+</script>

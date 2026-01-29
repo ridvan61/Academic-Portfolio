@@ -1,0 +1,107 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="fas fa-bullhorn text-warning me-2"></i>Duyurular
+        </h3>
+        <p class="text-muted small mb-0 mt-1">
+            Bölümünüz ve üniversite geneli ile ilgili güncel bildirimler.
+        </p>
+    </div>
+    <span class="badge bg-white text-secondary border shadow-sm px-3 py-2 rounded-pill">
+        <i class="fas fa-rss me-1"></i> Güncel
+    </span>
+</div>
+
+<div class="announcement-feed">
+    <% if (typeof success !== 'undefined' && success) { %>
+        
+        <% if (!announcements || announcements.length === 0) { %>
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm border border-light">
+                <div class="mb-3">
+                    <div class="icon-circle bg-light text-muted mx-auto" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                        <i class="far fa-bell-slash fa-2x opacity-50"></i>
+                    </div>
+                </div>
+                <h5 class="text-dark fw-bold">Henüz Duyuru Yok</h5>
+                <p class="text-muted mb-0">Şu an için listelenecek yeni bir duyuru bulunmuyor.</p>
+            </div>
+        <% } else { %>
+            
+            <% announcements.forEach(function(duyuru) { %>
+                <% 
+                    const isGeneral = (duyuru.HedefBolum === 'Genel' || duyuru.HedefBolum === 'ALL');
+                    const badgeClass = isGeneral ? 'bg-primary' : 'bg-info text-dark';
+                    const iconClass = isGeneral ? 'fa-university' : 'fa-graduation-cap';
+                    const borderClass = isGeneral ? 'border-primary' : 'border-info';
+                    
+                    // Tarih Formatlama
+                    const tarih = new Date(duyuru.Tarih);
+                    const gun = tarih.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+                    const saat = tarih.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                %>
+
+                <div class="card mb-3 border-0 shadow-sm hover-lift announcement-card">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start">
+                            
+                            <div class="flex-shrink-0 me-3 d-none d-sm-block">
+                                <div class="icon-box <%= isGeneral ? 'bg-primary-subtle text-primary' : 'bg-info-subtle text-info-emphasis' %> rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas <%= iconClass %> fa-lg"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                    <div>
+                                        <h5 class="fw-bold text-dark mb-1">
+                                            <%= duyuru.Baslik %>
+                                        </h5>
+                                        <span class="badge <%= badgeClass %> bg-opacity-75 rounded-pill mb-2" style="font-size: 0.75rem; font-weight: 500;">
+                                            <%= isGeneral ? 'Genel Duyuru' : duyuru.HedefBolum %>
+                                        </span>
+                                    </div>
+                                    <small class="text-muted d-flex align-items-center ms-auto mt-1 mt-md-0">
+                                        <i class="far fa-calendar-alt me-1"></i> <%= gun %> 
+                                        <span class="mx-1">•</span> 
+                                        <i class="far fa-clock me-1"></i> <%= saat %>
+                                    </small>
+                                </div>
+                                
+                                <hr class="my-2 border-secondary opacity-10">
+
+                                <p class="card-text text-secondary mt-2" style="line-height: 1.6;">
+                                    <%- duyuru.Icerik %>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                   <div class="position-absolute top-0 start-0 bottom-0 rounded-start <%= isGeneral ? 'bg-primary' : 'bg-info' %>" style="width: 4px;"></div>
+                </div>
+            <% }); %>
+
+        <% } %>
+
+    <% } else { %>
+        <div class="alert alert-danger d-flex align-items-center shadow-sm" role="alert">
+            <i class="fas fa-exclamation-triangle flex-shrink-0 me-2 fa-lg"></i>
+            <div>
+                <strong>Hata:</strong> <%= (typeof message !== 'undefined') ? message : 'Duyurular yüklenirken bir sorun oluştu.' %>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<style>
+    /* Hover Efekti: Kartın üzerine gelince hafif yukarı kalkması */
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.1) !important;
+    }
+    /* İkon kutusu arka plan renkleri */
+    .bg-primary-subtle { background-color: #cfe2ff; }
+    .bg-info-subtle { background-color: #cff4fc; }
+    .text-info-emphasis { color: #055160; }
+</style>

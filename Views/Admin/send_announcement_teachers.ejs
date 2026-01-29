@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Öğretmenlere Duyuru Gönder</title>
+    </head>
+<body>
+    <div class="container mt-5">
+        <h3>Öğretmenlere Duyuru Gönder</h3>
+        
+        <% if (message) { %>
+            <div class="alert <%= success ? 'alert-success' : 'alert-danger' %>">
+                <%= message %>
+            </div>
+        <% } %>
+
+        <form action="/admin/announcements/send-to-teachers" method="POST">
+            <div class="mb-3">
+                <label>Duyuru Başlığı</label>
+                <input type="text" name="Baslik" class="form-control" required>
+            </div>
+            
+            <div class="mb-3">
+                <label>Duyuru İçeriği</label>
+                <textarea name="Icerik" class="form-control" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-info text-white">Öğretmenlere Gönder</button>
+            <a href="/admin/dashboard" class="btn btn-secondary">Geri Dön</a>
+        </form>
+    </div>
+</body>
+</html>

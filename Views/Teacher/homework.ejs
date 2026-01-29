@@ -1,0 +1,85 @@
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h3 class="fw-bold text-dark mb-1">
+                    <i class="fas fa-file-signature text-primary me-2"></i>Ödev Yönetimi
+                </h3>
+                <p class="text-muted mb-0">Öğrencilerinize proje veya ödev atayın ve süreçleri takip edin.</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white border-bottom py-3 px-4">
+                <h5 class="card-title fw-bold text-dark mb-0">
+                    <i class="fas fa-plus-circle text-success me-2"></i>Yeni Ödev Ata
+                </h5>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+                <form id="homeworkForm">
+                    
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select id="homeworkCourse" class="form-select" required>
+                                    <option value="" selected disabled>Seçiniz...</option>
+                                    
+                                    <% if (typeof courses !== 'undefined' && courses.length > 0) { %>
+                                        <% courses.forEach(function(course) { %>
+                                            <option value="<%= course.DersKodu %>">
+                                                <%= course.DersAdi %> (<%= course.DersKodu %>)
+                                            </option>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <option value="" disabled>Atanmış ders bulunamadı</option>
+                                    <% } %>
+                                </select>
+                                <label for="homeworkCourse"><i class="fas fa-book text-muted me-2"></i>Ders Seçin</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="date" class="form-control" id="homeworkDueDate" required>
+                                <label for="homeworkDueDate"><i class="fas fa-calendar-alt text-muted me-2"></i>Son Teslim Tarihi</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="homeworkTitle" placeholder="Ödev Başlığı" required>
+                        <label for="homeworkTitle"><i class="fas fa-heading text-muted me-2"></i>Ödev Başlığı</label>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="homeworkContent" class="form-label fw-bold text-secondary ps-1">
+                            <i class="fas fa-align-left me-2"></i>Açıklama / İçerik
+                        </label>
+                        <textarea class="form-control" id="homeworkContent" rows="6" placeholder="Ödev detaylarını, gereksinimleri ve notlandırma kriterlerini buraya girin..." style="resize: none;"></textarea>
+                        <div class="form-text text-end">
+                            <small>Detaylı açıklama öğrenci başarısını artırır.</small>
+                        </div>
+                    </div>
+
+                    <div id="homeworkMessage" class="mt-3 text-center"></div>
+
+                    <hr class="my-4 border-secondary border-opacity-10">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center text-muted small">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <span>Bu ödev ilgili dersi alan tüm öğrencilere gönderilecektir.</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm">
+                            <i class="fas fa-paper-plane me-2"></i>Yayınla
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

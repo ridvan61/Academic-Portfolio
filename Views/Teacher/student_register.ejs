@@ -1,0 +1,149 @@
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+        
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h3 class="fw-bold text-dark mb-1">
+                    <i class="fas fa-user-plus text-primary me-2"></i>Öğrenci Kayıt İşlemleri
+                </h3>
+                <p class="text-muted mb-0">Yeni öğrenci kaydı oluşturun veya toplu yükleme yapın.</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white border-bottom p-0">
+                <ul class="nav nav-pills nav-fill p-2 gap-2 bg-light rounded-top-4" id="registerTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-3 py-2 fw-semibold" id="single-tab" data-bs-toggle="tab" data-bs-target="#single" type="button" role="tab">
+                            <i class="fas fa-user me-2"></i>Tekli Kayıt
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-3 py-2 fw-semibold" id="bulk-tab" data-bs-toggle="tab" data-bs-target="#bulk" type="button" role="tab">
+                            <i class="fas fa-file-excel me-2"></i>Excel ile Toplu Kayıt
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <div class="tab-content" id="registerTabsContent">
+
+                    <div class="tab-pane fade show active" id="single" role="tabpanel">
+                        <form id="studentRegisterForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="studentName" placeholder="Ad" required>
+                                        <label for="studentName"><i class="fas fa-user text-muted me-2"></i>Ad</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="studentSurname" placeholder="Soyad" required>
+                                        <label for="studentSurname">Soyad</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="input-group has-validation">
+                                        <div class="form-floating flex-grow-1">
+                                            <input type="text" class="form-control rounded-0 rounded-start" id="studentNo" placeholder="Öğrenci No" minlength="6" maxlength="6" required>
+                                            <label for="studentNo"><i class="fas fa-id-card text-muted me-2"></i>Öğrenci No</label>
+                                        </div>
+                                        <button class="btn btn-outline-primary px-3" type="button" id="generateStudentNumber" title="Rastgele Numara">
+                                            <i class="fas fa-magic"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select id="studentBolumID" class="form-select" required>
+                                            <option value="" selected disabled>Seçiniz...</option>
+                                            <% if (typeof departments !== 'undefined' && departments.length > 0) { %>
+                                                <% departments.forEach(item => { %>
+                                                    <option value="<%= item.BolumID %>"><%= item.BolumAdi %></option>
+                                                <% }); %>
+                                            <% } %>
+                                        </select>
+                                        <label for="studentBolumID"><i class="fas fa-graduation-cap text-muted me-2"></i>Bölüm</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="registerMessage" class="mt-4 text-center"></div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                    <i class="fas fa-save me-2"></i>Öğrenciyi Kaydet
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="bulk" role="tabpanel">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-file-csv fa-3x"></i>
+                            </div>
+                            <h5 class="fw-bold text-dark">Excel Dosyası Yükle</h5>
+                            <p class="text-muted small mx-auto" style="max-width: 500px;">
+                                Lütfen sütun başlıkları <strong>Ad, Soyad, Numara, Bolum</strong> olan bir Excel (.xlsx) dosyası yükleyin.
+                                <br><span class="text-danger fw-semibold"><i class="fas fa-exclamation-circle me-1"></i>Bölüm isimleri sistemdekilerle birebir aynı olmalıdır.</span>
+                            </p>
+                        </div>
+
+                        <div class="upload-box border-2 border-dashed border-secondary border-opacity-25 rounded-4 p-5 text-center bg-light mb-4 position-relative hover-shadow transition-all">
+                            <input class="form-control position-absolute top-0 start-0 h-100 opacity-0 cursor-pointer" type="file" id="excelFileInput" accept=".xlsx, .xls" style="cursor: pointer;">
+                            <div class="pe-none">
+                                <i class="fas fa-cloud-upload-alt fa-3x text-secondary mb-3"></i>
+                                <h6 class="fw-bold text-dark">Dosyayı buraya sürükleyin veya tıklayın</h6>
+                                <p class="text-muted small mb-0">.xlsx veya .xls formatı</p>
+                            </div>
+                        </div>
+
+                        <div id="excelPreviewArea" class="d-none mb-3 animate__animated animate__fadeIn">
+                            <div class="alert alert-success d-flex align-items-center justify-content-between shadow-sm border-0">
+                                <div>
+                                    <i class="fas fa-check-circle fa-lg me-2"></i>
+                                    <span class="fw-bold" id="previewCount">0</span> öğrenci verisi bulundu.
+                                </div>
+                                <button id="uploadExcelBtn" class="btn btn-sm btn-light text-success fw-bold px-3">
+                                    <i class="fas fa-upload me-1"></i>Verileri Aktar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="bulkMessage" class="mt-3"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* Sekme Geçişleri */
+    .nav-pills .nav-link {
+        color: #6c757d;
+        transition: all 0.3s ease;
+    }
+    .nav-pills .nav-link.active {
+        background-color: #0d6efd; /* Bootstrap Primary */
+        color: white;
+        box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+    }
+    /* Upload Kutusu Hover */
+    .upload-box:hover {
+        background-color: #e9ecef !important;
+        border-color: #0d6efd !important;
+    }
+    .hover-shadow:hover {
+        transform: translateY(-2px);
+    }
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+</style>
